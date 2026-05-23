@@ -1,0 +1,38 @@
+:root {
+  --beige-light: #f5f0e6;
+  --beige-dark: #e0d7c6;
+  --text-dark: #333333;
+  --accent: #d1bfa7;
+  --button-bg: #d1bfa7;
+  --button-hover: #c2ab8c;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background-color: var(--beige-light);
+  color: var(--text-dark);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+h1, h2, h3, h4, h5 {
+  font-weight: 500;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 6px;
+  background-color: var(--button-bg);
+  color: var(--text-dark);
+  padding: 8px 16px;
+  transition: background-color 0.2s;
+}
+
+button:hover {
+  background-color: var(--button-hover);
+}/* You can add global styles to this file, and also import other style files */

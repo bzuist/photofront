@@ -1,0 +1,20 @@
+.photographers {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+input, select {
+  padding: 8px 12px;
+  margin: 6px 0;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+}
+
+form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}

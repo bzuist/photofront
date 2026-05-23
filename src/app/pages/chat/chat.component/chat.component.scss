@@ -1,0 +1,41 @@
+.messages {
+  max-width: 600px;
+  margin: 0 auto 16px;
+  background-color: #fff;
+  border-radius: 12px;
+  padding: 16px;
+  height: 400px;
+  overflow-y: auto;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.send {
+  display: flex;
+  gap: 8px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.send input[type="text"], .send input[type="file"] {
+  flex: 1;
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.message-bubble {
+  padding: 8px 12px;
+  border-radius: 12px;
+  margin: 4px 0;
+  max-width: 70%;
+}
+
+.message-bubble.sent {
+  background-color: var(--accent);
+  align-self: flex-end;
+}
+
+.message-bubble.received {
+  background-color: var(--beige-dark);
+  align-self: flex-start;
+}

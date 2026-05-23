@@ -1,0 +1,17 @@
+<h1>Мой профиль</h1>
+<form (ngSubmit)="save()">
+  <input placeholder="Город" [(ngModel)]="photographer.city" name="city">
+  <input placeholder="Описание" [(ngModel)]="photographer.description" name="description">
+  <input type="number" placeholder="Цена" [(ngModel)]="photographer.price" name="price">
+  <input placeholder="Услуги (через запятую)" [(ngModel)]="photographer.services" name="services">
+
+  <div>
+    <label>Портфолио</label>
+    <input type="file" (change)="upload($event)">
+    <div *ngFor="let img of photographer.portfolioImages">
+      <img [src]="'http://localhost:8080/uploads/' + img" width="100">
+    </div>
+  </div>
+
+  <button type="submit">Сохранить</button>
+</form>

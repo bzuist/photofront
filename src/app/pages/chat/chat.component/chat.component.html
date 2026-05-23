@@ -1,0 +1,13 @@
+<h1>Чат</h1>
+<div class="messages">
+  <div *ngFor="let msg of messages">
+    <strong>{{msg.senderId}}:</strong> {{msg.content}}
+    <img *ngIf="msg.imageUrl" [src]="'http://localhost:8080/uploads/' + msg.imageUrl" width="100">
+  </div>
+</div>
+
+<div class="send">
+  <input [(ngModel)]="messageText" placeholder="Сообщение">
+  <input type="file" (change)="onFileChange($event)">
+  <button (click)="sendMessage()">Отправить</button>
+</div>
