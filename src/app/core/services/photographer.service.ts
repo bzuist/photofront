@@ -1,6 +1,10 @@
-import { Injectable, Inject } from '@angular/core';
+import { Injectable } from '@angular/core';
+
 import { HttpClient } from '@angular/common/http';
+
 import { Observable } from 'rxjs';
+
+import { Photographer } from '../../models/photographer.model';
 
 @Injectable({
   providedIn: 'root'
@@ -9,24 +13,60 @@ export class PhotographerService {
 
   private api = 'http://localhost:8080/api/photographers';
 
-  constructor(@Inject(HttpClient) private http: HttpClient) {}
+  private fileApi = 'http://localhost:8080/api/files';
 
-  getAll(page = 0, size = 10): Observable<any> {
-    return this.http.get(`${this.api}?page=${page}&size=${size}`);
+  constructor(
+    private http: HttpClient
+  ) {}
+
+  getAll(): Observable<any> {
+
+    return this.http.get(this.api);
+  }
+
+  getMyProfile(): Observable<Photographer> {
+
+    return this.http.get<Photographer>(
+      `${this.api}/me`
+    );
+  }
+
+  create(data: Photographer): Observable<Photographer> {
+
+    return this.http.post<Photographer>(
+      `${this.api}/me`,
+      data
+    );
+  }
+
+  update(data: Photographer): Observable<Photographer> {
+
+    return this.http.put<Photographer>(
+      `${this.api}/me`,
+      data
+    );
   }
 
   search(params: any): Observable<any> {
 
-    return this.http.get(`${this.api}/search`, {
-      params
-    });
+    return this.http.get(
+      `${this.api}/search`,
+      { params }
+    );
   }
 
-  create(data: any): Observable<any> {
-    return this.http.post(`${this.api}/me`, data);
-  }
+  uploadFile(file: File): Observable<string> {
 
-  update(data: any): Observable<any> {
-    return this.http.put(`${this.api}/me`, data);
+    const formData = new FormData();
+
+    formData.append('file', file);
+
+    return this.http.post(
+      `${this.fileApi}/upload`,
+      formData,
+      {
+        responseType: 'text'
+      }
+    );
   }
 }

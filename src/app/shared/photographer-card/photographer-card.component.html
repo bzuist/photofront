@@ -1,0 +1,9 @@
+<div class="card">
+  <h3>{{photographer.city}}</h3>
+  <p>{{photographer.description}}</p>
+  <p>Цена: {{photographer.price}}</p>
+  <div *ngIf="photographer.portfolioImages?.length">
+    <img *ngFor="let img of photographer.portfolioImages"
+         [src]="'http://localhost:8080/uploads/' + img" width="100">
+  </div>
+</div>

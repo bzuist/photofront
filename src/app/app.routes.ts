@@ -1,29 +1,32 @@
 import { Routes } from '@angular/router';
 
-import { LoginComponent } from './features/auth/login/login.component';
-import { RegisterComponent } from './features/auth/register/register.component';
-import { ListComponent } from './features/photographers/list/list.component';
-import { ProfilePageComponent } from './features/profile/profile-page/profile-page.component';
+import { HomeComponent } from './pages/home/home.component';
+
+import { SearchComponent } from './pages/search/search.component';
+
+import { ProfileComponent } from './pages/profile/profile.component';
+
+import { ChatComponent } from './pages/chat/chat.component';
 
 export const routes: Routes = [
 
   {
     path: '',
-    component: ListComponent
+    component: HomeComponent
   },
 
   {
-    path: 'login',
-    component: LoginComponent
-  },
-
-  {
-    path: 'register',
-    component: RegisterComponent
+    path: 'search',
+    component: SearchComponent
   },
 
   {
     path: 'profile',
-    component: ProfilePageComponent
+    component: ProfileComponent
+  },
+
+  {
+    path: 'chat/:id',
+    component: ChatComponent
   }
 ];
