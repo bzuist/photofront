@@ -32,7 +32,11 @@ export class ProfileComponent implements OnInit {
   constructor(private photographerService: PhotographerService) {}
 
   ngOnInit(): void {
-    this.photographerService.getMyProfile().subscribe((p: Photographer) => this.photographer = p);;
+  this.photographerService.getMyProfile().subscribe({
+    next: (data) => {
+      this.photographer = data;
+    }
+  });
   }
 
   save() {
