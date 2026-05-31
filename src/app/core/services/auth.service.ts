@@ -1,37 +1,36 @@
-import { Injectable, Inject } from '@angular/core';
+import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { tap } from 'rxjs/operators';
+import { LoginRequest, RegisterRequest, AuthResponse } from '../../models/auth.model';
 
-@Injectable({
-  providedIn: 'root'
-})
+const API = 'http://localhost:8080/api/auth';
+
+@Injectable({ providedIn: 'root' })
 export class AuthService {
+  constructor(private http: HttpClient) {}
 
-  private api = 'http://localhost:8080/api/auth';
-
-  constructor(@Inject(HttpClient) private http: HttpClient) {}
-
-  register(data: any): Observable<any> {
-    return this.http.post(`${this.api}/register`, data);
+  register(data: RegisterRequest): Observable<void> {
+    return this.http.post<void>(`${API}/register`, data);
   }
 
-  login(data: any): Observable<any> {
-    return this.http.post(`${this.api}/login`, data);
+  login(data: LoginRequest): Observable<AuthResponse> {
+    return this.http.post<AuthResponse>(`${API}/login`, data).pipe(
+      tap(res => localStorage.setItem('token', res.token))
+    );
   }
 
-  saveToken(token: string) {
-    localStorage.setItem('token', token);
-  }
+  logout() { localStorage.removeItem('token'); }
+  getToken(): string | null { return localStorage.getItem('token'); }
+  isLoggedIn(): boolean { return !!this.getToken(); }
 
-  getToken(): string | null {
-    return localStorage.getItem('token');
-  }
-
-  logout() {
-    localStorage.removeItem('token');
-  }
-
-  isLoggedIn(): boolean {
-    return !!this.getToken();
+  /** Декодируем payload JWT для получения email и sub */
+  getPayload(): { sub: string; email?: string; name?: string; [key: string]: unknown } | null {
+    const token = this.getToken();
+    if (!token) return null;
+    try {
+      const payload = token.split('.')[1];
+      return JSON.parse(atob(payload));
+    } catch { return null; }
   }
 }

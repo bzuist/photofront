@@ -1,72 +1,35 @@
 import { Injectable } from '@angular/core';
-
-import { HttpClient } from '@angular/common/http';
-
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { PhotographerDto, Page } from '../../models/photographer.model';
 
-import { Photographer } from '../../models/photographer.model';
+const API = 'http://localhost:8080/api/photographers';
 
-@Injectable({
-  providedIn: 'root'
-})
+@Injectable({ providedIn: 'root' })
 export class PhotographerService {
+  constructor(private http: HttpClient) {}
 
-  private api = 'http://localhost:8080/api/photographers';
-
-  private fileApi = 'http://localhost:8080/api/files';
-
-  constructor(
-    private http: HttpClient
-  ) {}
-
-  getAll(): Observable<any> {
-
-    return this.http.get(this.api);
+  getAll(page = 0, size = 12): Observable<Page<PhotographerDto>> {
+    return this.http.get<Page<PhotographerDto>>(API, {
+      params: { page, size }
+    });
   }
 
-  getMyProfile(): Observable<Photographer> {
-
-    return this.http.get<Photographer>(
-      `${this.api}/me`
-    );
+  search(city?: string, price?: number, serviceType?: string, page = 0, size = 12): Observable<Page<PhotographerDto>> {
+    let params = new HttpParams().set('page', page).set('size', size);
+    if (city) params = params.set('city', city);
+    if (price != null) params = params.set('price', price);
+    if (serviceType) params = params.set('serviceType', serviceType);
+    return this.http.get<Page<PhotographerDto>>(`${API}/search`, { params });
   }
 
-  create(data: Photographer): Observable<Photographer> {
-
-    return this.http.post<Photographer>(
-      `${this.api}/me`,
-      data
-    );
-  }
-
-  update(data: Photographer): Observable<Photographer> {
-
-    return this.http.put<Photographer>(
-      `${this.api}/me`,
-      data
-    );
-  }
-
-  search(params: any): Observable<any> {
-
-    return this.http.get(
-      `${this.api}/search`,
-      { params }
-    );
+  getMe(): Observable<PhotographerDto> {
+    return this.http.get<PhotographerDto>(`${API}/me`);
   }
 
   uploadFile(file: File): Observable<string> {
-
-    const formData = new FormData();
-
-    formData.append('file', file);
-
-    return this.http.post(
-      `${this.fileApi}/upload`,
-      formData,
-      {
-        responseType: 'text'
-      }
-    );
+    const fd = new FormData();
+    fd.append('file', file);
+    return this.http.post('http://localhost:8080/api/files/upload', fd, { responseType: 'text' });
   }
 }

@@ -1,0 +1,39 @@
+<div class="modal-backdrop" (click)="onBackdrop($event)">
+  <div class="modal">
+    <button class="modal-close" (click)="close.emit()">✕</button>
+
+    <div class="modal-gallery" *ngIf="photographer.portfolioImages?.length">
+      <div class="gallery-main">
+        <img [src]="imgUrl(photographer.portfolioImages[activeIndex])" [alt]="photographer.userName">
+      </div>
+      <div class="gallery-thumbs" *ngIf="photographer.portfolioImages.length > 1">
+        <img
+          *ngFor="let img of photographer.portfolioImages; let i = index"
+          [src]="imgUrl(img)"
+          [class.active]="i === activeIndex"
+          (click)="activeIndex = i"
+        >
+      </div>
+    </div>
+
+    <div class="modal-info">
+      <div class="modal-header">
+        <div>
+          <h2>{{ photographer.userName }}</h2>
+          <p class="modal-city">📍 {{ photographer.city }}</p>
+        </div>
+        <div class="modal-price">{{ photographer.price | number:'1.0-0' }} ₽/день</div>
+      </div>
+
+      <p class="modal-desc">{{ photographer.description }}</p>
+
+      <div class="modal-services" *ngIf="photographer.services?.length">
+        <span class="tag" *ngFor="let s of photographer.services">{{ s }}</span>
+      </div>
+
+      <button class="chat-btn" (click)="startChat()">
+        💬 Написать фотографу
+      </button>
+    </div>
+  </div>
+</div>

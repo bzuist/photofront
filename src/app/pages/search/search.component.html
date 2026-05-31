@@ -1,31 +1,53 @@
-<h1>Поиск фотографов</h1>
 <div class="search-page">
+  <div class="search-hero">
+    <h1>Найти фотографа</h1>
+    <p>Введите параметры — подберём лучших мастеров</p>
+  </div>
 
   <div class="filters">
-
-    <input
-      [(ngModel)]="city"
-      placeholder="City"
-    >
-
-    <input
-      [(ngModel)]="price"
-      placeholder="Max price"
-    >
-
-    <button (click)="search()">
-      Search
-    </button>
-
+    <input [(ngModel)]="city" placeholder="Город" class="filter-input">
+    <input [(ngModel)]="price" type="number" placeholder="Макс. цена ₽" class="filter-input">
+    <input [(ngModel)]="serviceType" placeholder="Тип съёмки" class="filter-input">
+    <button class="search-btn" (click)="search()">Найти</button>
+    <button class="all-btn" (click)="loadAll()">Все фотографы</button>
   </div>
 
-  <div class="grid">
+  <div class="results" *ngIf="!loading && searched">
+    <p class="results-count" *ngIf="page">
+      Найдено: <strong>{{ page.totalElements }}</strong>
+    </p>
+    <div class="grid" *ngIf="photographers.length">
+      <app-photographer-card
+        *ngFor="let p of photographers"
+        [photographer]="p"
+        (openPortfolio)="selected = $event"
+      />
+    </div>
+    <div class="empty" *ngIf="!photographers.length">
+      <span>😔</span>
+      <p>Ничего не найдено. Попробуйте изменить фильтры.</p>
+    </div>
 
-    <app-photographer-card
-      *ngFor="let p of photographers"
-      [photographer]="p"
-    />
-
+    <div class="pagination" *ngIf="page && page.totalPages > 1">
+      <button
+        *ngFor="let n of pageRange()"
+        [class.active]="n === page.number"
+        (click)="goPage(n)"
+      >{{ n + 1 }}</button>
+    </div>
   </div>
 
+  <div class="loading-grid" *ngIf="loading">
+    <div class="skeleton" *ngFor="let i of [1,2,3,4,5,6]"></div>
+  </div>
+
+  <div class="empty-state" *ngIf="!loading && !searched">
+    <p>Введите параметры поиска или нажмите «Все фотографы»</p>
+  </div>
 </div>
+
+<app-portfolio-modal
+  *ngIf="selected"
+  [photographer]="selected"
+  (close)="selected = null"
+/>

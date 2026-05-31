@@ -1,59 +1,67 @@
-# Frontend
+# PhotoMarket Frontend
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.12.
+Angular 19 SPA под бэкенд на Spring Boot.
 
-## Development server
+## Страницы
 
-To start a local development server, run:
+| URL | Описание |
+|-----|----------|
+| `/` | Главная — 8 рекомендуемых фотографов |
+| `/search` | Поиск по городу, цене, типу съёмки |
+| `/chat?userId=N` | Чат с фотографом (WebSocket) |
+| `/login` | Вход |
+| `/register` | Регистрация |
 
-```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Установка и запуск
 
 ```bash
-ng generate component component-name
+npm install
+npm start        # http://localhost:4200
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Бэкенд должен быть запущен на http://localhost:8080.
 
-```bash
-ng generate --help
+## Тестовые аккаунты (из DataInitializer)
+
+| Email | Пароль | Роль |
+|-------|--------|------|
+| alice@example.com | password123 | Пользователь |
+| bob@example.com | password123 | Пользователь |
+| ivan@photo.com | password123 | Фотограф |
+| maria@photo.com | password123 | Фотограф |
+
+## Архитектура
+
+```
+src/app/
+  core/
+    services/       # auth, photographer, message, websocket
+    guards/         # authGuard
+    interceptors/   # authInterceptor (JWT)
+  models/           # PhotographerDto, MessageDto, AuthResponse
+  pages/
+    home/           # Главная с hero + grid
+    search/         # Поиск с фильтрами и пагинацией
+    chat/           # Чат (STOMP/SockJS, real-time)
+    login/
+    register/
+  shared/components/
+    navbar/                # Sticky nav с авторизацией
+    photographer-card/     # Карточка с hover-overlay
+    portfolio-modal/       # Модалка: галерея + кнопка «Написать»
 ```
 
-## Building
+## WebSocket
 
-To build the project run:
+Подключение: `ws://localhost:8080/ws?token=<JWT>` (SockJS+STOMP).  
+Отправка: `/app/chat` — `{ receiverId, content, imageUrl }`.  
+Получение: `/user/queue/messages` — `MessageDto`.
 
-```bash
-ng build
-```
+## API
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- `POST /api/auth/login` → `{ token }`
+- `GET  /api/photographers?page=0&size=12` → `Page<PhotographerDto>`
+- `GET  /api/photographers/search?city=&price=&serviceType=` → `Page<PhotographerDto>`
+- `GET  /api/messages/dialog/{userId}` → `MessageDto[]`
+- `POST /api/files/upload` → filename (text)
+- `GET  /uploads/{filename}` → файл (публичный)

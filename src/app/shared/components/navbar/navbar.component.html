@@ -1,34 +1,13 @@
 <nav class="navbar">
-
-  <div class="logo">
-    PhotoMarket
-  </div>
-
+  <a class="logo" routerLink="/">📷 PhotoMarket</a>
   <div class="links">
-
-    <a routerLink="/">
-      Home
-    </a>
-
-    <a routerLink="/search">
-      Search
-    </a>
-
-    <a routerLink="/profile">
-      Profile
-    </a>
-
-    <a routerLink="/chat">
-      Messages
-    </a>
-
-    <button
-      *ngIf="isLoggedIn()"
-      (click)="logout()"
-    >
-      Logout
-    </button>
-
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">Главная</a>
+    <a routerLink="/search" routerLinkActive="active">Поиск</a>
+    <a *ngIf="auth.isLoggedIn()" routerLink="/chat" routerLinkActive="active">Сообщения</a>
+    <ng-container *ngIf="!auth.isLoggedIn()">
+      <a routerLink="/login" class="btn-link">Войти</a>
+      <a routerLink="/register" class="btn-primary">Регистрация</a>
+    </ng-container>
+    <button *ngIf="auth.isLoggedIn()" class="btn-logout" (click)="logout()">Выйти</button>
   </div>
-
 </nav>

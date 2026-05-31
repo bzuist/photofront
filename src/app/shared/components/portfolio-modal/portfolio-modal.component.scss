@@ -1,0 +1,91 @@
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 1000;
+  background: rgba(30,15,5,0.65);
+  backdrop-filter: blur(4px);
+  display: flex; align-items: center; justify-content: center;
+  padding: 24px;
+  animation: fadeIn 0.2s ease;
+}
+
+.modal {
+  background: #fff;
+  border-radius: 20px;
+  overflow: hidden;
+  max-width: 860px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  animation: slideUp 0.25s ease;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.modal-close {
+  position: absolute; top: 16px; right: 16px; z-index: 10;
+  background: rgba(255,255,255,0.9);
+  border: none; border-radius: 50%;
+  width: 36px; height: 36px; font-size: 1rem;
+  cursor: pointer; color: #3d2b1f;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  transition: background 0.2s;
+
+  &:hover { background: #fff; }
+}
+
+.modal-gallery {
+  display: flex; flex-direction: column; gap: 8px;
+  background: #f0e8de;
+  padding: 12px;
+}
+
+.gallery-main {
+  flex: 1; min-height: 0;
+  img { width: 100%; height: 340px; object-fit: cover; border-radius: 10px; }
+}
+
+.gallery-thumbs {
+  display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px;
+  img {
+    width: 64px; height: 64px; object-fit: cover; border-radius: 8px;
+    cursor: pointer; border: 2px solid transparent;
+    transition: border-color 0.2s; flex-shrink: 0;
+    &.active { border-color: #b5703a; }
+  }
+}
+
+.modal-info {
+  padding: 32px 28px;
+  display: flex; flex-direction: column; gap: 16px;
+}
+
+.modal-header {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  h2 { margin: 0; font-family: 'Playfair Display', serif; font-size: 1.5rem; color: #3d2b1f; }
+}
+
+.modal-city { margin: 4px 0 0; font-size: 0.85rem; color: #9a8878; }
+.modal-price { font-size: 1.3rem; font-weight: 700; color: #b5703a; white-space: nowrap; }
+
+.modal-desc { margin: 0; font-size: 0.9rem; color: #5a4a3a; line-height: 1.7; }
+
+.modal-services { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag {
+  background: #f5ede4; color: #7a5030;
+  font-size: 0.78rem; padding: 4px 12px; border-radius: 20px;
+}
+
+.chat-btn {
+  margin-top: auto;
+  background: #b5703a; color: #fff;
+  border: none; border-radius: 10px;
+  padding: 14px; font-size: 0.95rem; font-weight: 500;
+  cursor: pointer; transition: background 0.2s;
+  width: 100%;
+
+  &:hover { background: #9a5c2c; }
+}
+
+@keyframes fadeIn  { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }

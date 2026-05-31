@@ -1,24 +1,19 @@
-<div class="card">
-
-  <img
-    [src]="photographer.portfolioImages?.[0]"
-    alt=""
-  >
-
-  <div class="content">
-
-    <h3>
-      {{ photographer.city }}
-    </h3>
-
-    <p>
-      {{ photographer.description }}
-    </p>
-
-    <span>
-      {{ photographer.price }}$
-    </span>
-
+<div class="card" (click)="openPortfolio.emit(photographer)">
+  <div class="card-img">
+    <img [src]="cover" [alt]="photographer.userName" loading="lazy">
+    <div class="card-overlay">
+      <span class="view-btn">Смотреть портфолио</span>
+    </div>
   </div>
-
+  <div class="card-body">
+    <div class="card-header">
+      <h3>{{ photographer.userName }}</h3>
+      <span class="price">{{ photographer.price | number:'1.0-0' }} ₽</span>
+    </div>
+    <p class="city">📍 {{ photographer.city }}</p>
+    <p class="desc">{{ photographer.description }}</p>
+    <div class="services" *ngIf="photographer.services?.length">
+      <span class="tag" *ngFor="let s of photographer.services.slice(0,3)">{{ s }}</span>
+    </div>
+  </div>
 </div>

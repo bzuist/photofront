@@ -1,0 +1,68 @@
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 40px;
+  height: 64px;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid #f0ebe3;
+  box-shadow: 0 1px 12px rgba(0,0,0,0.04);
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #3d2b1f;
+  text-decoration: none;
+  letter-spacing: -0.3px;
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+
+  a {
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: #7a6a5a;
+    text-decoration: none;
+    letter-spacing: 0.3px;
+    transition: color 0.2s;
+
+    &:hover, &.active { color: #b5703a; }
+  }
+}
+
+.btn-link {
+  color: #3d2b1f !important;
+}
+
+.btn-primary {
+  background: #b5703a;
+  color: #fff !important;
+  padding: 8px 18px;
+  border-radius: 6px;
+  font-size: 0.85rem !important;
+  transition: background 0.2s !important;
+
+  &:hover { background: #9a5c2c !important; color: #fff !important; }
+}
+
+.btn-logout {
+  background: none;
+  border: 1px solid #e0d5cc;
+  color: #7a6a5a;
+  padding: 7px 16px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s;
+
+  &:hover { border-color: #b5703a; color: #b5703a; background: none; }
+}

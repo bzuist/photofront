@@ -1,38 +1,30 @@
 :root {
-  --beige-light: #f5f0e6;
-  --beige-dark: #e0d7c6;
-  --text-dark: #333333;
-  --accent: #d1bfa7;
-  --button-bg: #d1bfa7;
-  --button-hover: #c2ab8c;
+  --beige-light: #fdf8f2;
+  --beige-mid:   #f5ede4;
+  --beige-dark:  #e8dfd6;
+  --text-dark:   #3d2b1f;
+  --text-mid:    #7a6a5a;
+  --text-light:  #9a8878;
+  --accent:      #b5703a;
+  --accent-dark: #9a5c2c;
 }
+
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
-  font-family: 'Inter', sans-serif;
-  background-color: var(--beige-light);
+  font-family: 'Manrope', sans-serif;
+  background: var(--beige-light);
   color: var(--text-dark);
+  -webkit-font-smoothing: antialiased;
 }
 
-a {
-  text-decoration: none;
-  color: inherit;
-}
+h1, h2, h3, h4 { font-family: 'Playfair Display', serif; }
+a { text-decoration: none; color: inherit; }
 
-h1, h2, h3, h4, h5 {
-  font-weight: 500;
-}
+button { font-family: 'Manrope', sans-serif; }
+input, textarea { font-family: 'Manrope', sans-serif; }
 
-button {
-  cursor: pointer;
-  border: none;
-  border-radius: 6px;
-  background-color: var(--button-bg);
-  color: var(--text-dark);
-  padding: 8px 16px;
-  transition: background-color 0.2s;
-}
-
-button:hover {
-  background-color: var(--button-hover);
-}/* You can add global styles to this file, and also import other style files */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #d5c8bb; border-radius: 3px; }

@@ -1,20 +1,23 @@
-import { Injectable, Inject } from '@angular/core';
+import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { MessageDto } from '../../models/message.model';
 
-@Injectable({
-  providedIn: 'root'
-})
+const API = 'http://localhost:8080/api/messages';
+
+@Injectable({ providedIn: 'root' })
 export class MessageService {
+  constructor(private http: HttpClient) {}
 
-  private api = 'http://localhost:8080/api/messages';
+  getDialog(userId: number): Observable<MessageDto[]> {
+    return this.http.get<MessageDto[]>(`${API}/dialog/${userId}`);
+  }
 
-  constructor(@Inject(HttpClient) private http: HttpClient) {}
+  getMyMessages(): Observable<MessageDto[]> {
+    return this.http.get<MessageDto[]>(API);
+  }
 
-  getDialog(id: number): Observable<any[]> {
-
-  return this.http.get<any[]>(
-    `${this.api}/dialog/${id}`
-  );
-}
+  send(receiverId: number, content: string, imageUrl?: string): Observable<void> {
+    return this.http.post<void>(API, { receiverId, content, imageUrl });
+  }
 }

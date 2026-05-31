@@ -1,12 +1,9 @@
-export interface Message {
-
-  id?: number;
-
+export interface MessageDto {
+  id: number;
   senderId: number;
-
+  senderName: string;
   receiverId: number;
-
   content: string;
-
-  createdAt?: string;
+  imageUrl?: string;
+  createdAt: string;
 }

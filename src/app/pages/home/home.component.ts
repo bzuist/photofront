@@ -1,33 +1,29 @@
 import { Component, OnInit } from '@angular/core';
-import { PhotographerService } from '../../core/services/photographer.service';
-
-import { PhotographerCardComponent } from '../../shared/components/photographer-card/photographer-card.component';
 import { CommonModule } from '@angular/common';
+import { RouterLink } from '@angular/router';
+import { PhotographerService } from '../../core/services/photographer.service';
+import { PhotographerCardComponent } from '../../shared/components/photographer-card/photographer-card.component';
+import { PhotographerDto } from '../../models/photographer.model';
+import { PortfolioModalComponent } from '../../shared/components/portfolio-modal/portfolio-modal.component';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [
-    CommonModule,
-    PhotographerCardComponent
-  ],
+  imports: [CommonModule, RouterLink, PhotographerCardComponent, PortfolioModalComponent],
   templateUrl: './home.component.html',
   styleUrls: ['./home.component.scss']
 })
 export class HomeComponent implements OnInit {
+  photographers: PhotographerDto[] = [];
+  selected: PhotographerDto | null = null;
+  loading = true;
 
-  photographers: any[] = [];
+  constructor(private svc: PhotographerService) {}
 
-  constructor(
-    private photographerService: PhotographerService
-  ) {}
-
-  ngOnInit(): void {
-
-    this.photographerService.getAll()
-      .subscribe((res: any) => {
-
-        this.photographers = res.content;
-      });
+  ngOnInit() {
+    this.svc.getAll(0, 8).subscribe(page => {
+      this.photographers = page.content;
+      this.loading = false;
+    });
   }
 }

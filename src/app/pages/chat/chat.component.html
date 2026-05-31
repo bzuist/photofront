@@ -1,13 +1,98 @@
-<h1>Чат</h1>
-<div class="messages">
-  <div *ngFor="let msg of messages">
-    <strong>{{msg.senderId}}:</strong> {{msg.content}}
-    <img *ngIf="msg.imageUrl" [src]="'http://localhost:8080/uploads/' + msg.imageUrl" width="100">
-  </div>
-</div>
+<div class="chat-page">
 
-<div class="send">
-  <input [value]="messageText" (input)="messageText = $any($event.target).value" placeholder="Сообщение">
-  <input type="file" (change)="onFileChange($event)">
-  <button (click)="sendMessage()">Отправить</button>
+  <!-- Список диалогов -->
+  <div class="sidebar">
+    <div class="sidebar-head">
+      <h2>Сообщения</h2>
+    </div>
+
+    <div class="dialog-list" *ngIf="dialogs.length; else noDialogs">
+      <div
+        class="dialog-item"
+        *ngFor="let d of dialogs"
+        [class.active]="d.userId === receiverId"
+        (click)="openDialog(d.userId, d.userName)"
+      >
+        <div class="dialog-avatar">{{ d.userName[0] | uppercase }}</div>
+        <div class="dialog-info">
+          <span class="dialog-name">{{ d.userName }}</span>
+          <span class="dialog-last">{{ d.lastMessage }}</span>
+        </div>
+      </div>
+    </div>
+
+    <ng-template #noDialogs>
+      <div class="no-dialogs">
+        <span>💬</span>
+        <p>Нет диалогов.<br>Напишите фотографу<br>через его портфолио.</p>
+        <a routerLink="/search">Найти фотографа →</a>
+      </div>
+    </ng-template>
+  </div>
+
+  <!-- Правая панель: чат или заглушка -->
+  <div class="chat-panel">
+    <ng-container *ngIf="receiverId; else selectDialog">
+
+      <div class="chat-header">
+        <div class="chat-avatar">{{ receiverName[0] | uppercase }}</div>
+        <h3>{{ receiverName }}</h3>
+      </div>
+
+      <div class="messages-wrap">
+        <div class="loading" *ngIf="loadingMessages">Загрузка…</div>
+
+        <div class="messages" *ngIf="!loadingMessages">
+          <div class="empty-chat" *ngIf="!messages.length">
+            <p>Начните диалог</p>
+          </div>
+
+          <div
+            *ngFor="let msg of messages"
+            class="bubble-wrap"
+            [class.mine]="isMine(msg)"
+          >
+            <div class="bubble" [class.mine]="isMine(msg)">
+              <p *ngIf="msg.content">{{ msg.content }}</p>
+              <img *ngIf="msg.imageUrl" [src]="imgUrl(msg.imageUrl)" class="bubble-img">
+              <span class="bubble-time">{{ msg.createdAt | date:'HH:mm' }}</span>
+            </div>
+          </div>
+
+          <div #messagesEnd></div>
+        </div>
+      </div>
+
+      <div class="input-area">
+        <div class="file-preview" *ngIf="imageFile">
+          <span>📎 {{ imageFile.name }}</span>
+          <button (click)="removeFile()">✕</button>
+        </div>
+        <div class="input-row">
+          <label class="attach-btn">
+            📎<input type="file" accept="image/*" (change)="onFile($event)" hidden>
+          </label>
+          <textarea
+            [(ngModel)]="text"
+            (keydown)="onKey($event)"
+            placeholder="Напишите сообщение… (Enter — отправить)"
+            rows="1"
+          ></textarea>
+          <button class="send-btn" (click)="send()" [disabled]="uploading">
+            {{ uploading ? '⏳' : '➤' }}
+          </button>
+        </div>
+      </div>
+
+    </ng-container>
+
+    <ng-template #selectDialog>
+      <div class="select-hint">
+        <span>👈</span>
+        <p>Выберите диалог слева<br>или найдите фотографа</p>
+        <a routerLink="/search" class="find-link">Найти фотографа</a>
+      </div>
+    </ng-template>
+  </div>
+
 </div>

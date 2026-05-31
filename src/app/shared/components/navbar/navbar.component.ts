@@ -1,24 +1,20 @@
 import { Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { RouterLink, RouterLinkActive, Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
+import { AuthService } from '../../../core/services/auth.service';
 
 @Component({
   selector: 'app-navbar',
   standalone: true,
-  imports: [
-    RouterLink,
-    CommonModule
-  ],
-  templateUrl: './navbar.component.html'
+  imports: [RouterLink, RouterLinkActive, CommonModule],
+  templateUrl: './navbar.component.html',
+  styleUrls: ['./navbar.component.scss']
 })
 export class NavbarComponent {
-
-  isLoggedIn(): boolean {
-    return !!localStorage.getItem('token');
-  }
+  constructor(public auth: AuthService, private router: Router) {}
 
   logout() {
-    localStorage.removeItem('token');
-    location.href = '/login';
+    this.auth.logout();
+    this.router.navigate(['/login']);
   }
 }
